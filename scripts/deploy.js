@@ -1,4 +1,6 @@
 const hre = require("hardhat");
+const fs = require("fs");
+const path = require("path");
 
 async function main() {
   console.log("Deploying MedicineTracker...");
@@ -9,7 +11,17 @@ async function main() {
 
   const address = await tracker.getAddress();
   console.log("MedicineTracker deployed to:", address);
-  console.log("Save this address! You need it in the frontend.");
+
+  // Auto-patch the frontend with the new contract address
+  const frontendPath = path.join(__dirname, "../frontend/index.html");
+  let html = fs.readFileSync(frontendPath, "utf8");
+  html = html.replace(
+    /const CONTRACT_ADDRESS = "0x[0-9a-fA-F]+";/,
+    `const CONTRACT_ADDRESS = "${address}";`
+  );
+  fs.writeFileSync(frontendPath, html);
+  console.log("Frontend updated with new contract address.");
+  console.log(`View on Etherscan: https://sepolia.etherscan.io/address/${address}`);
 }
 
 main().catch((error) => {
