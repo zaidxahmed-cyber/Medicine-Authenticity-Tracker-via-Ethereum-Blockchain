@@ -260,4 +260,4 @@ The single-file `frontend/index.html` includes:
 - **Zaid Ahmad**
 - **Moaaz Nadeem**
 
-**FAST-NUCES — Blockchain Technology — Semester Project**
+**FAST-NUCES — Blockchain and CryptoCurrency Semester Project**
